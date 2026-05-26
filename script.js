@@ -6,23 +6,31 @@ const itemNames = {
     bullet_smg: '衝鋒槍子彈',
     bullet_rifle: '步槍子彈',
     medkit: '急救包',
-    drugs: '毒品'
+    drugs: '毒品',
+    food: '吃',
+    drink: '喝'
 };
+
+function getDefaultInventoryStock() {
+    return {
+        pistol: 0,
+        smg: 0,
+        rifle: 0,
+        bullet_pistol: 0,
+        bullet_smg: 0,
+        bullet_rifle: 0,
+        medkit: 0,
+        drugs: 0,
+        food: 0,
+        drink: 0
+    };
+}
 
 let incomeData = JSON.parse(localStorage.getItem('gtaIncomeData')) || [];
 let expenseData = JSON.parse(localStorage.getItem('gtaExpenseData')) || [];
 let convertData = JSON.parse(localStorage.getItem('gtaConvertData')) || [];
 let inventoryTransactions = JSON.parse(localStorage.getItem('gtaInventoryTransactions')) || [];
-let inventoryStock = JSON.parse(localStorage.getItem('gtaInventoryStock')) || {
-    pistol: 0,
-    smg: 0,
-    rifle: 0,
-    bullet_pistol: 0,
-    bullet_smg: 0,
-    bullet_rifle: 0,
-    medkit: 0,
-    drugs: 0
-};
+let inventoryStock = JSON.parse(localStorage.getItem('gtaInventoryStock')) || getDefaultInventoryStock();
 
 // 頁面載入時
 document.addEventListener('DOMContentLoaded', function() {
@@ -33,6 +41,7 @@ document.addEventListener('DOMContentLoaded', function() {
     document.getElementById('incomeDesc').addEventListener('keypress', handleEnter);
     document.getElementById('incomeAmount').addEventListener('keypress', handleEnter);
     document.getElementById('expenseDesc').addEventListener('keypress', handleEnter);
+    document.getElementById('expenseQty').addEventListener('keypress', handleEnter);
     document.getElementById('expenseAmount').addEventListener('keypress', handleEnter);
 });
 
@@ -85,24 +94,39 @@ function addIncome() {
 // 新增支出
 function addExpense() {
     const person = document.getElementById('expensePerson').value;
-    const desc = document.getElementById('expenseDesc').value.trim();
+    const item = document.getElementById('expenseItem').value;
+    const descInput = document.getElementById('expenseDesc').value.trim();
+    const qty = parseInt(document.getElementById('expenseQty').value, 10);
     const amount = parseFloat(document.getElementById('expenseAmount').value);
 
-    if (!person || !desc || !amount || amount <= 0) {
-        alert('請輸入有效的名字、項目名稱和金額');
+    if (!person || !amount || amount <= 0 || !qty || qty <= 0) {
+        alert('請輸入有效的名字、數量和金額');
         return;
+    }
+
+    if (item === 'other' && !descInput) {
+        alert('請輸入支出項目名稱或選擇物資項目');
+        return;
+    }
+
+    const description = item === 'other' ? descInput : (descInput || itemNames[item]);
+    if (item !== 'other') {
+        inventoryStock[item] = (inventoryStock[item] || 0) + qty;
     }
 
     expenseData.push({
         id: Date.now(),
         person,
-        description: desc,
+        description,
         amount,
+        item,
+        quantity: qty,
         date: new Date().toLocaleString('zh-TW')
     });
 
     saveStorage();
     document.getElementById('expenseDesc').value = '';
+    document.getElementById('expenseQty').value = '1';
     document.getElementById('expenseAmount').value = '';
     renderTables();
     updateSummary();
@@ -377,4 +401,32 @@ function exportData() {
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
     alert('數據已匯出！');
+}
+
+function clearAllData() {
+    const prompts = [
+        '確認 1/5：確定要刪除所有數據嗎？此操作無法復原。',
+        '確認 2/5：請再次確認，是否真的要刪除所有數據？',
+        '確認 3/5：再次確認，刪除後無法還原。',
+        '確認 4/5：你確定要清除所有紀錄與庫存嗎？',
+        '確認 5/5：最後一次確認，是否要刪除全部數據？'
+    ];
+
+    for (let i = 0; i < prompts.length; i++) {
+        const confirmed = confirm(prompts[i]);
+        if (!confirmed) {
+            return;
+        }
+    }
+
+    incomeData = [];
+    expenseData = [];
+    convertData = [];
+    inventoryTransactions = [];
+    inventoryStock = getDefaultInventoryStock();
+
+    saveStorage();
+    renderTables();
+    updateSummary();
+    alert('已刪除所有數據。');
 }

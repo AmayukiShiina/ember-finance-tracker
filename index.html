@@ -63,7 +63,21 @@
                     <option value="灰帳">灰帳</option>
                     <option value="青鸞">青鸞</option>
                 </select>
+                <select id="expenseItem">
+                    <option value="other">其他</option>
+                    <option value="pistol">手槍</option>
+                    <option value="smg">衝鋒槍</option>
+                    <option value="rifle">步槍</option>
+                    <option value="bullet_pistol">手槍子彈</option>
+                    <option value="bullet_smg">衝鋒槍子彈</option>
+                    <option value="bullet_rifle">步槍子彈</option>
+                    <option value="medkit">急救包</option>
+                    <option value="drugs">毒品</option>
+                    <option value="food">吃</option>
+                    <option value="drink">喝</option>
+                </select>
                 <input type="text" id="expenseDesc" placeholder="支出項目名稱">
+                <input type="number" id="expenseQty" placeholder="數量" min="1" value="1">
                 <input type="number" id="expenseAmount" placeholder="金額" min="0">
                 <button onclick="addExpense()">新增支出</button>
             </div>
@@ -123,6 +137,8 @@
                     <option value="bullet_rifle">步槍子彈</option>
                     <option value="medkit">急救包</option>
                     <option value="drugs">毒品</option>
+                    <option value="food">吃</option>
+                    <option value="drink">喝</option>
                 </select>
                 <input type="number" id="inventoryQty" placeholder="數量" min="1">
                 <select id="inventoryAction">
@@ -201,6 +217,7 @@
         <!-- 操作按鈕 -->
         <section class="button-group">
             <button onclick="exportData()" class="btn-export">📥 匯出數據</button>
+            <button onclick="clearAllData()" class="btn-delete">🗑️ 刪除所有數據</button>
         </section>
     </main>
 
