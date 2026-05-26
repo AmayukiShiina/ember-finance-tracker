@@ -1,0 +1,59 @@
+const seedData = [
+  {
+    id: 1,
+    user: 'Alice',
+    amount: 1000,
+    project: 'Project A',
+    date: '2023-01-15',
+    type: 'white'
+  },
+  {
+    id: 2,
+    user: 'Bob',
+    amount: 800,
+    project: 'Project B',
+    date: '2023-02-20',
+    type: 'black'
+  },
+  {
+    id: 3,
+    user: 'Charlie',
+    amount: 500,
+    project: 'Project C',
+    date: '2023-03-10',
+    type: 'white'
+  },
+  {
+    id: 4,
+    user: 'David',
+    amount: 1200,
+    project: 'Project D',
+    date: '2023-04-05',
+    type: 'black'
+  },
+  {
+    id: 5,
+    user: 'Eve',
+    amount: 300,
+    project: 'Project E',
+    date: '2023-05-15',
+    type: 'white'
+  }
+];
+
+const convertBlackToWhite = (amount) => {
+  return amount * 0.75;
+};
+
+const seedDatabase = async () => {
+  for (const entry of seedData) {
+    if (entry.type === 'black') {
+      entry.amount = convertBlackToWhite(entry.amount);
+      entry.type = 'white';
+    }
+    // Here you would insert the entry into your database
+    // await database.insert(entry);
+  }
+};
+
+seedDatabase();

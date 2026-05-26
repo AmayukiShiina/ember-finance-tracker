@@ -1,0 +1,24 @@
+import { Router } from 'express';
+import FinancialRecordsController from '../controllers/FinancialRecordsController';
+
+const router = Router();
+
+// Route to create a new financial record
+router.post('/financial-records', FinancialRecordsController.createRecord);
+
+// Route to get all financial records
+router.get('/financial-records', FinancialRecordsController.getAllRecords);
+
+// Route to get a specific financial record by ID
+router.get('/financial-records/:id', FinancialRecordsController.getRecordById);
+
+// Route to update a financial record by ID
+router.put('/financial-records/:id', FinancialRecordsController.updateRecord);
+
+// Route to delete a financial record by ID
+router.delete('/financial-records/:id', FinancialRecordsController.deleteRecord);
+
+// Route to get total income and expenses
+router.get('/financial-summary', FinancialRecordsController.getFinancialSummary);
+
+export default router;

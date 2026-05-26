@@ -1,0 +1,22 @@
+import Route from '@ember/routing/route';
+
+export default class FinancialRecordsRoute extends Route {
+  model() {
+    // Fetch financial records from the API
+    return this.store.findAll('financial-record');
+  }
+}
+
+export default class NewEntryRoute extends Route {
+  model() {
+    // Return a new financial record instance for the form
+    return this.store.createRecord('financial-record');
+  }
+}
+
+export default class ExpenseReportRoute extends Route {
+  model() {
+    // Fetch expense reports from the API
+    return this.store.findAll('expense-report');
+  }
+}

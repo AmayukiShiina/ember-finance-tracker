@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA RP 黑幫賬本系統</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>🏪 黑幫賬本系統</h1>
+        <p class="subtitle">GTA RP 遊戲角色扮演</p>
+    </header>
+
+    <main class="container">
+        <!-- 收入部分 -->
+        <section id="income-section" class="section">
+            <h2>💰 收入項目</h2>
+            <div class="input-group">
+                <select id="incomePerson">
+                    <option value="白鴉">白鴉</option>
+                    <option value="遺珠">遺珠</option>
+                    <option value="耳朵">耳朵</option>
+                    <option value="灰犬">灰犬</option>
+                    <option value="睡蓮">睡蓮</option>
+                    <option value="白鳥">白鳥</option>
+                    <option value="灰帳">灰帳</option>
+                    <option value="青鸞">青鸞</option>
+                </select>
+                <input type="text" id="incomeDesc" placeholder="收入項目名稱">
+                <input type="number" id="incomeAmount" placeholder="金額" min="0">
+                <select id="incomeType">
+                    <option value="black">黑錢</option>
+                    <option value="white">白錢</option>
+                </select>
+                <button onclick="addIncome()">新增收入</button>
+            </div>
+            <table class="ledger-table">
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th>金額</th>
+                        <th>類型</th>
+                        <th>姓名</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="incomeList"></tbody>
+            </table>
+        </section>
+
+        <!-- 支出部分 -->
+        <section id="expense-section" class="section">
+            <h2>💸 支出項目</h2>
+            <div class="input-group">
+                <select id="expensePerson">
+                    <option value="白鴉">白鴉</option>
+                    <option value="遺珠">遺珠</option>
+                    <option value="耳朵">耳朵</option>
+                    <option value="灰犬">灰犬</option>
+                    <option value="睡蓮">睡蓮</option>
+                    <option value="白鳥">白鳥</option>
+                    <option value="灰帳">灰帳</option>
+                    <option value="青鸞">青鸞</option>
+                </select>
+                <input type="text" id="expenseDesc" placeholder="支出項目名稱">
+                <input type="number" id="expenseAmount" placeholder="金額" min="0">
+                <button onclick="addExpense()">新增支出</button>
+            </div>
+            <table class="ledger-table">
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th>金額</th>
+                        <th>姓名</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="expenseList"></tbody>
+            </table>
+        </section>
+
+            <!-- 黑錢轉換部分 -->
+        <section id="conversion-section" class="section">
+            <h2>🔄 黑錢轉換</h2>
+            <div class="input-group">
+                <input type="number" id="convertBlackAmount" placeholder="要轉換的黑錢金額" min="0">
+                <button onclick="convertBlackToWhite()">轉換黑錢</button>
+            </div>
+            <table class="ledger-table">
+                <thead>
+                    <tr>
+                        <th>轉換時間</th>
+                        <th>黑錢金額</th>
+                        <th>轉換白錢</th>
+                        <th>操作</th>
+                    </tr>
+                </thead>
+                <tbody id="conversionList"></tbody>
+            </table>
+        </section>
+
+        <!-- 物資系統 -->
+        <section id="inventory-section" class="section">
+            <h2>📦 物資倉庫系統</h2>
+            <div class="input-group">
+                <select id="inventoryPerson">
+                    <option value="白鴉">白鴉</option>
+                    <option value="遺珠">遺珠</option>
+                    <option value="耳朵">耳朵</option>
+                    <option value="灰犬">灰犬</option>
+                    <option value="睡蓮">睡蓮</option>
+                    <option value="白鳥">白鳥</option>
+                    <option value="灰帳">灰帳</option>
+                    <option value="青鸞">青鸞</option>
+                </select>
+                <select id="inventoryItem">
+                    <option value="pistol">手槍</option>
+                    <option value="smg">衝鋒槍</option>
+                    <option value="rifle">步槍</option>
+                    <option value="bullet_pistol">手槍子彈</option>
+                    <option value="bullet_smg">衝鋒槍子彈</option>
+                    <option value="bullet_rifle">步槍子彈</option>
+                    <option value="medkit">急救包</option>
+                    <option value="drugs">毒品</option>
+                </select>
+                <input type="number" id="inventoryQty" placeholder="數量" min="1">
+                <select id="inventoryAction">
+                    <option value="take">領取</option>
+                    <option value="return">歸還</option>
+                </select>
+                <button onclick="addInventoryTransaction()">新增記錄</button>
+            </div>
+            <div class="inventory-grid">
+                <div class="inventory-card">
+                    <h3>倉庫庫存</h3>
+                    <table class="ledger-table inventory-stock-table">
+                        <thead>
+                            <tr><th>物品</th><th>庫存</th></tr>
+                        </thead>
+                        <tbody id="inventoryStockList"></tbody>
+                    </table>
+                </div>
+                <div class="inventory-card">
+                    <h3>取/還紀錄</h3>
+                    <table class="ledger-table">
+                        <thead>
+                            <tr>
+                                <th>時間</th>
+                                <th>玩家</th>
+                                <th>物品</th>
+                                <th>數量</th>
+                                <th>動作</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryHistoryList"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 統計摘要 -->
+        <section id="summary-section" class="section summary">
+            <h2>📊 財務摘要</h2>
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <label>黑錢收入總額</label>
+                    <div class="amount" id="totalBlackIncome">$0</div>
+                </div>
+                <div class="summary-card">
+                    <label>已轉換黑錢</label>
+                    <div class="amount" id="convertedBlack">$0</div>
+                </div>
+                <div class="summary-card">
+                    <label>剩餘黑錢</label>
+                    <div class="amount" id="remainingBlack">$0</div>
+                </div>
+                <div class="summary-card">
+                    <label>已轉換白錢</label>
+                    <div class="amount" id="convertedWhite">$0</div>
+                </div>
+                <div class="summary-card">
+                    <label>白錢收入總額</label>
+                    <div class="amount" id="totalWhiteIncome">$0</div>
+                </div>
+                <div class="summary-card">
+                    <label>白錢總額</label>
+                    <div class="amount" id="totalWhiteAmount">$0</div>
+                </div>
+                <div class="summary-card">
+                    <label>白錢支出總額</label>
+                    <div class="amount expense" id="totalExpense">$0</div>
+                </div>
+                <div class="summary-card highlight">
+                    <label>剩餘白錢</label>
+                    <div class="amount success" id="remainingWhite">$0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 操作按鈕 -->
+        <section class="button-group">
+            <button onclick="exportData()" class="btn-export">📥 匯出數據</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>GTA RP 黑幫賬本系統 v1.0 | 遊戲角色扮演使用</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

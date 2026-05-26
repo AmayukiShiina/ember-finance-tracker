@@ -1,0 +1,32 @@
+import Controller from '@ember/controller';
+import { tracked } from '@glimmer/tracking';
+import { action } from '@ember/object';
+
+export default class FinancialRecordsController extends Controller {
+  @tracked records = [];
+  @tracked totalIncomeWhite = 0;
+  @tracked totalIncomeBlack = 0;
+  @tracked totalExpenses = 0;
+
+  @action
+  addRecord(type, amount, project, date) {
+    const convertedAmount = type === 'black' ? amount * 0.75 : amount;
+    this.records.push({ type, amount, project, date, convertedAmount });
+    this.updateTotals();
+  }
+
+  @action
+  updateTotals() {
+    this.totalIncomeWhite = this.records
+      .filter(record => record.type === 'white')
+      .reduce((sum, record) => sum + record.amount, 0);
+    
+    this.totalIncomeBlack = this.records
+      .filter(record => record.type === 'black')
+      .reduce((sum, record) => sum + record.amount, 0);
+    
+    this.totalExpenses = this.records
+      .filter(record => record.type === 'expense')
+      .reduce((sum, record) => sum + record.amount, 0);
+  }
+}

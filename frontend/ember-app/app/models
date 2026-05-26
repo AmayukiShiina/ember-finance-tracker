@@ -1,0 +1,11 @@
+import Model, { attr } from '@ember-data/model';
+
+export default class FinancialRecordModel extends Model {
+  @attr('string') earnedBy;
+  @attr('date') earnedOn;
+  @attr('string') project;
+  @attr('number') blackMoney;
+  @attr('number') whiteMoney;
+  @attr('number') totalIncome;
+  @attr('number') expenses;
+}

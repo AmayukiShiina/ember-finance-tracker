@@ -1,0 +1,27 @@
+export interface FinancialRecord {
+    id: string;
+    userId: string;
+    projectId: string;
+    amount: number;
+    currency: 'black' | 'white';
+    date: Date;
+}
+
+export interface User {
+    id: string;
+    name: string;
+    email: string;
+}
+
+export interface Project {
+    id: string;
+    name: string;
+    description: string;
+}
+
+export interface ExpenseReport {
+    id: string;
+    userId: string;
+    totalExpenses: number;
+    date: Date;
+}
